@@ -20,7 +20,7 @@ async function open(width, height, o = {}) {
 }
 async function look(p, name, full = false) {
   await p.screenshot({ path: `shots/${name}.png`, fullPage: full });
-  if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) problems.push(`${name}: breiter als der Bildschirm`);
+  if (await p.evaluate(() => document.documentElement.scrollWidth) > p.viewportSize().width) problems.push(`${name}: breiter als der Bildschirm`);
   await p.evaluate(axe);
   problems.push(...(await p.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'] }).then((r) => r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).slice(0, 3)}`)))).map((x) => `${name}: ${x}`));
 }
