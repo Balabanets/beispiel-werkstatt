@@ -18,6 +18,7 @@ export const steps: [title: string, text: string][] = [
 
 export const questions: [question: string, answer: string][] = [
   ['Kann ich auf mein Auto warten?', 'Bei Rädern, Öl und Bremsprüfung ja, im Warteraum steht Kaffee. Bei Inspektion und Fehlersuche rufen wir an, wenn der Wagen fertig ist.'],
+  ['Eine Warnleuchte ist an. Was jetzt?', 'Leuchtet sie rot oder blinkt sie, bitte anhalten und anrufen. Bei Gelb können Sie meist noch zu uns fahren, warten Sie damit aber nicht lange.'],
   ['Haben Sie einen Ersatzwagen?', 'Ja, einen Kleinwagen für 25 € am Tag. Bitte zwei Tage vorher telefonisch reservieren.'],
   ['Lagern Sie meine Räder ein?', 'Ja, für 35 € je Saison, gewaschen und beschriftet.'],
   ['Kann ich eigene Teile mitbringen?', 'Nein. Für Teile, die wir selbst besorgen, stehen wir gerade, für mitgebrachte können wir das nicht.'],

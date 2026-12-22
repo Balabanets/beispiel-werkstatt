@@ -118,7 +118,7 @@ ${order(f, id, slots)}
       <ul class="ideas"><li><button type="button">Was kostet ein Ölwechsel?</button></li><li><button type="button">Meine Bremsen quietschen</button></li><li><button type="button">Can I wait while you change my tyres?</button></li></ul>
     </div>
     <form><label class="sr" for="chat-text">Ihre Frage</label><textarea id="chat-text" rows="1" maxlength="500" required placeholder="Ihre Frage"></textarea><button class="btn">Senden</button></form>
-    <p class="note">Bitte keine persönlichen Daten eintippen. Verbindlich ist, was wir Ihnen am Telefon oder in der Bestätigung sagen.</p>
+    <p class="note">Antworten formuliert ein Sprachmodell bei Groq (USA), verbindlich ist die Bestätigung. Bitte keine persönlichen Daten eintippen. <a href="/datenschutz">Datenschutz</a></p>
   </section>
 </div>
 <script type="module" src="/site.js"></script>`, `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);
@@ -141,8 +141,10 @@ export function plain(f: Firm, which: 'impressum' | 'datenschutz' | 'fehlt') {
     ? ['Impressum', `<p>${esc(f.name)} ist ein erfundener Betrieb. Diese Website zeigt, wie Festpreise, Online-Termin und Assistent für eine Werkstatt zusammenspielen.</p>
 <p>Verantwortlich für dieses Beispiel ist der Betreiber von <a href="https://balabanets.uk/de/impressum">balabanets.uk</a>.</p>`]
     : ['Datenschutz', `<h2>Diese Website</h2><p>Es gibt keine Cookies, keine Zählung von Besuchern und keine Inhalte von anderen Anbietern. Schriften und Karte liegen auf demselben Server. Beim Aufruf verarbeitet der Server Ihre IP-Adresse, um die Seite auszuliefern und Missbrauch zu begrenzen; gespeichert wird sie nicht.</p>
-<h2>Assistent</h2><p>Ihre Frage geht an ein Sprachmodell, das die Antwort formuliert. Die Website speichert den Verlauf nicht, er verschwindet, sobald Sie die Seite schließen. Bitte tippen Sie keine persönlichen Daten ein.</p>
+<p>Die Website läuft auf einem eigenen Server in Deutschland. Die Verbindung dorthin geht über das Netz von Cloudflare, Inc., das dabei ebenfalls Ihre IP-Adresse verarbeitet (Art. 6 Abs. 1 lit. f DSGVO: sichere Auslieferung).</p>
+<h2>Assistent</h2><p>Nur wenn Sie dem Assistenten schreiben, gehen Ihre Frage und die letzten Nachrichten des Gesprächs an Groq, Inc. in den USA. Dort formuliert ein Sprachmodell die Antwort. Ihre IP-Adresse bekommt Groq nicht. Groq speichert Eingaben nach eigenen Angaben nur bei Störungen oder Verdacht auf Missbrauch, höchstens 30 Tage. Für die Übermittlung gelten Standardvertragsklauseln.</p>
+<p>Diese Website speichert das Gespräch nicht, es verschwindet, sobald Sie die Seite schließen. Bitte tippen Sie keine persönlichen Daten ein.</p>
 <h2>Online-Termin</h2><p>Die Buchung läuft auf einer eigenen Seite. In diesem Beispiel wird dort nichts gespeichert, was Sie über sich eintippen.</p>
-<p>Verantwortlich ist der Betreiber von <a href="https://balabanets.uk/de/datenschutz">balabanets.uk</a>.</p>`];
+<h2>Verantwortlich und Ihre Rechte</h2><p>Name und Anschrift stehen im <a href="https://balabanets.uk/de/impressum">Impressum von balabanets.uk</a>, Ihre Rechte auf Auskunft, Löschung, Widerspruch und Beschwerde in der <a href="https://balabanets.uk/de/privacy">Datenschutzerklärung</a>, die auch hier gilt.</p>`];
   return layout(f, `${page[0]} | Kolbe & Tochter`, page[0], `<main class="text"><h1>${page[0]}</h1>${page[1]}</main>`);
 }

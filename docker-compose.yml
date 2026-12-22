@@ -1,0 +1,16 @@
+services:
+  werkstatt:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    ports: ['127.0.0.1:3050:3050'] # davor gehört ein Proxy mit HTTPS
+    networks: [buchung]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    mem_limit: 200m
+networks:
+  # Netz des Buchungssystems, dort heißt es "terminbuch"
+  buchung:
+    name: terminbuch_default
+    external: true

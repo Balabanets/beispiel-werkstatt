@@ -2,16 +2,17 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import { test } from 'node:test';
 
-const replies: string[] = [];
-const asked: { messages: { role: string; content: string }[] }[] = [];
+const replies: (string | number)[] = [];
+const asked: { model: string; messages: { role: string; content: string }[] }[] = [];
 const llm = http.createServer(async (req, res) => {
   let b = '';
   for await (const c of req) b += c;
   asked.push(JSON.parse(b));
   const content = replies.shift();
-  res.writeHead(content === undefined ? 500 : 200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ message: { content } }] }));
+  res.writeHead(typeof content === 'number' ? content : content === undefined ? 500 : 200, { 'content-type': 'application/json' }).end(JSON.stringify({ choices: [{ message: { content } }] }));
 }).listen(0);
 process.env.LLM_URL = `http://127.0.0.1:${(llm.address() as { port: number }).port}/v1`;
+process.env.LLM_MODELS = '[{"model":"groß"},{"model":"klein"}]';
 process.env.BOOKING_URL = 'http://127.0.0.1:9'; // Buchungssystem nicht erreichbar
 
 const { getFirm, openNow, pick } = await import('../src/booking.ts');
@@ -35,6 +36,22 @@ test('erfundener Preis: ein zweiter Versuch, sonst die Angabe aus der Liste', as
   assert.match(asked.at(-1)!.messages.at(-1)!.content, /„49“/);
   replies.push(json('Nur 49 €', 2), json('Na gut, 50 Euro', 2));
   assert.match((await ask('Was kostet ein Ölwechsel?')).text, /89\s€/);
+});
+
+test('Antwort in der falschen Sprache kommt nicht durch', async () => {
+  replies.push(json('Der Ölwechsel kostet 89 €.', 2), json('Замена масла стоит 89 €.', 2));
+  assert.equal((await ask('Сколько стоит замена масла?')).text, 'Замена масла стоит 89 €.');
+  assert.match(asked.at(-2)!.messages.at(-1)!.content, /по-русски/);
+  assert.match(asked.at(-1)!.messages.at(-1)!.content, /falschen Sprache/);
+  replies.push(json('Огляд коштує 199 €.', 4));
+  await ask('Скільки коштує огляд?');
+  assert.match(asked.at(-1)!.messages.at(-1)!.content, /українською/);
+});
+
+test('erstes Modell ausgelastet: das zweite antwortet', async () => {
+  replies.push(429, json('Der Ölwechsel kostet 89 €.', 2));
+  assert.equal((await ask('Öl?')).text, 'Der Ölwechsel kostet 89 €.');
+  assert.deepEqual(asked.slice(-2).map((a) => a.model), ['groß', 'klein']);
 });
 
 test('Modell nicht erreichbar oder Unsinn: trotzdem eine brauchbare Antwort', async () => {

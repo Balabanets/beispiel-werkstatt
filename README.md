@@ -8,7 +8,7 @@ Website einer erfundenen Autowerkstatt. Sie zeigt, wie drei Dinge zusammenspiele
 
 ## Was den Assistenten zuverlässig macht
 
-Er bekommt nur geprüfte Angaben, und jede Antwort wird kontrolliert, bevor sie erscheint: Preise, Uhrzeiten, Telefonnummern und Links müssen in den Angaben stehen. Tun sie das nicht, fragt die Website einmal nach und zeigt sonst die passende Stelle aus Preisliste oder Fragen. Diagnosen stellt er nicht. Er sagt von sich aus, dass er ein Computerprogramm ist.
+Er bekommt nur geprüfte Angaben, und jede Antwort wird kontrolliert, bevor sie erscheint: Preise, Uhrzeiten, Telefonnummern und Links müssen in den Angaben stehen. Tun sie das nicht, fragt die Website einmal nach und zeigt sonst die passende Stelle aus Preisliste oder Fragen. Diagnosen stellt er nicht. Er sagt von sich aus, dass er ein Computerprogramm ist. Ist das Sprachmodell nicht erreichbar oder ausgelastet, sucht die Website selbst die passende Stelle heraus.
 
 ## Technik
 
@@ -19,6 +19,8 @@ npm install
 npm start          # http://localhost:3050, Buchungssystem auf Port 3040 mit DEMO=werkstatt
 npm test           # Assistent, Öffnungszeiten, Grenzen
 node tests/ui.mjs  # Ablauf im Browser, Barrierefreiheit, Handybreite
+node --env-file=.env tests/live.mts  # echte Fragen an das eingetragene Sprachmodell, Antworten zum Durchlesen
+docker compose up -d --build         # neben dem Buchungssystem, http://127.0.0.1:3050
 ```
 
 Einstellungen stehen in `.env.example`.
